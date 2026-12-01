@@ -38,12 +38,15 @@ def clean_trips(df: pd.DataFrame, month: str) -> tuple[pd.DataFrame, dict]:
     start = pd.Timestamp(f"{month}-01")
     end = start + pd.offsets.MonthBegin(1)
 
+    triphours = pd.Timedelta(hours=5)
+
     rules = {
         "pickup_outside_month": ~df["pickup_at"].between(start, end, inclusive="left"),
         "dropoff_before_pickup": df["dropoff_at"] < df["pickup_at"],
         "bad_distance": ~df["trip_distance"].between(0, 200),
         "negative_amount": (df["fare_amount"] < 0) | (df["total_amount"] < 0),
         "missing_location": df["pickup_location_id"].isna() | df["dropoff_location_id"].isna(),
+        "trip_over_5_hours" : (df["dropoff_at"] - df["pickup_at"]) > triphours
     }
     bad = pd.Series(False, index=df.index)
     for name, mask in rules.items():

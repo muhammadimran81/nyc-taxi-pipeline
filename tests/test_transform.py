@@ -50,3 +50,9 @@ def test_null_passenger_count_is_allowed():
     clean, stats = clean_trips(make_df([{"passenger_count": None}]), "2024-01")
     assert stats["rows_out"] == 1
     assert pd.isna(clean.iloc[0]["passenger_count"])
+
+def test_long_trip_is_rejected():
+    df = make_df([{"tpep_dropoff_datetime": "2024-01-10 14:00"}])   # 08:00 -> 14:00 = 6 hours
+    clean, stats = clean_trips(df, "2024-01")
+    assert stats["rows_out"] == 0    
+    assert stats["rejected_trip_over_5_hours"] == 1
