@@ -14,7 +14,7 @@ models:
     data_tests:
       - unique:
           arguments:
-            column_name: "trip_month || '-' || pickup_location_id"
+          column_name: "trip_month || '-' || pickup_location_id"
     columns:
       - name: trip_month
         data_tests: [not_null]
@@ -24,5 +24,13 @@ models:
               arguments:
                 to: source('raw', 'taxi_zones')
                 field: location_id
-              config:
-                severity: warn   # unknown zone ids are reported, not fatal
+
+  - name: fct_payment_methods
+    description: Monthly trips, revenue and average tip per payment method.
+    columns:
+      - name: trip_month
+        data_tests: [not_null]
+      - name: payment_method
+        data_tests: [not_null]
+      - name: trips
+        data_tests: [not_null]
