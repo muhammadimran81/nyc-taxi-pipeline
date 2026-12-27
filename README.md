@@ -23,6 +23,9 @@ NYC TLC (Parquet, ~3M trips/month)
 
 Orchestrated by **Apache Airflow 3** (`@monthly` schedule, backfill Jan–Jun 2024, retries, one run per month).
 
+### dbt lineage
+![dbt lineage graph](docs/lineage.png)
+
 ## Tech stack
 
 Python (pandas, PyArrow, psycopg2) · Apache Airflow 3 · PostgreSQL 16 · dbt Core 1.11 · Docker Compose · pytest
